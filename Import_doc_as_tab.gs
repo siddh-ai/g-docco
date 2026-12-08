@@ -1,4 +1,29 @@
-/** Import a Google Doc (with comments) as a new tab in THIS doc. */
+/** Import a Google Doc (with comments) as a new tab in THIS doc. 
+
+Set up (once per doc)
+1. In the destination doc, click Extensions → Apps Script.
+2. Replace everything in Code.gs with the script, then save.
+3. Next to Services, click + and add Google Docs API. Click + again and add Drive API (v3). Keep their names as Docs and Drive.
+4. Refresh the doc. An Import menu appears.
+Import
+5. Click Import → Import a doc as a new tab…
+6. First time only: click Continue, choose your account, then Advanced → Go to project (unsafe) → Allow. Then run the import again.
+7. Paste the source doc's link and click OK.
+8. Choose whether to bring resolved comments.
+9.Wait for the summary. The new tab appears in the sidebar.
+
+Notes
+1. Comments post under your name, labeled with the original author and date.
+2. Only the source doc's first tab is imported.
+3. Importing the same doc again makes a new tab, such as "Chapter 3 (2)".
+4. File → Make a copy also copies the script, so you can keep a set-up doc as a template.
+
+Troubleshooting
+1. No Import menu: refresh the doc and check that the script is saved.
+2. "Docs/Drive is not defined": add the missing service again (step 3).
+3. "Exceeded maximum execution time": split the source doc into two and import each one.
+*/
+
 const MAX_COMMENT = 2000;
 const BATCH = 50;
 
